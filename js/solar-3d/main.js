@@ -1,4 +1,4 @@
-// 우주과학 CBT - 태양계 3D (Three.js)
+// JY의 우주과학 연구실 - 태양계 3D (Three.js)
 // 파일 나눔: data.js(천체 정보) · textures.js(행성 무늬) · shaders.js(셰이더)
 //           space.js(배경·별·소행성대) · sun.js(태양) · planets.js(행성) · main.js(화면·조작)
 

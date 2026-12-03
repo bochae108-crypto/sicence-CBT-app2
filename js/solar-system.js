@@ -1,4 +1,4 @@
-// 우주과학 CBT - 태양계 페이지
+// JY의 우주과학 연구실 - 태양계 페이지
 // 행성 설명은 아래 groups에서, 문제는 data/questions.csv에서 고치면 돼요.
 
 const QUESTION_FILE = "data/questions.csv";

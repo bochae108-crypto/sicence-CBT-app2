@@ -1,4 +1,4 @@
-// 우주과학 CBT - 홈 페이지
+// JY의 우주과학 연구실 - 홈 페이지
 // 문제는 data/home-questions.csv에서 고치면 돼요. (CSV 읽기는 js/csv.js)
 
 const QUESTION_FILE = "data/home-questions.csv";

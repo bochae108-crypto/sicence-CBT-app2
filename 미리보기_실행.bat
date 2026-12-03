@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo.
-echo  우주과학 CBT 미리보기 서버를 켰어요.
+echo  JY의 우주과학 연구실 미리보기 서버를 켰어요.
 echo  크롬에서 http://localhost:8000 이 열려요.
 echo  이 창을 닫으면 서버가 꺼져요.
 echo.
