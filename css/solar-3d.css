@@ -1,0 +1,286 @@
+/* 우주과학 CBT - 태양계 3D 페이지 전용 스타일 */
+/* 헤더 같은 공통 스타일은 style.css에 있어요 */
+
+body.space-3d { overflow: hidden; }
+
+/* ===== 3D 화면: 헤더 아래를 꽉 채우기 ===== */
+.space-stage {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+}
+.space-stage canvas { display: block; }
+
+/* 행성 이름표가 올라가는 층 */
+.label-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.label-layer.hidden { display: none; }
+
+.planet-label {
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 2px 9px;
+  transition: background 0.2s, color 0.2s;
+}
+.planet-label:hover { border-color: rgba(157, 184, 255, 0.6); }
+.planet-label.active {
+  color: #000;
+  background: #fff;
+}
+
+/* 불러오는 중 */
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #000;
+  transition: opacity 0.8s;
+}
+.loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== 공통: 반투명 유리판 ===== */
+.body-list,
+.info-panel,
+.control-bar {
+  position: absolute;
+  z-index: 3;
+  background: rgba(10, 10, 16, 0.78);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+/* ===== 왼쪽: 천체 바로가기 ===== */
+.body-list {
+  left: 20px;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 14px;
+}
+.body-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px 7px 10px;
+  cursor: pointer;
+}
+.body-list button:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+.body-list button.active {
+  color: #000;
+  background: #fff;
+}
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ===== 오른쪽: 천체 정보 ===== */
+.info-panel {
+  right: 20px;
+  top: 20px;
+  width: 310px;
+  padding: 20px 22px;
+  border-color: rgba(157, 184, 255, 0.3);
+  border-radius: 16px;
+  animation: panelIn 0.25s ease-out;
+}
+.info-panel[hidden] { display: none; }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.info-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.info-close:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.info-order {
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.info-panel h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.info-panel h2 span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.info-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.info-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.info-stats dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.info-stats dd {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ===== 아래: 조작판 ===== */
+.control-bar {
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ctrl-btn {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.ctrl-btn:hover { border-color: rgba(255, 255, 255, 0.4); }
+.ctrl-speed,
+.ctrl-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.ctrl-speed input { width: 110px; }
+.ctrl-speed span {
+  min-width: 34px;
+  color: var(--text);
+}
+.control-bar input { accent-color: var(--accent); }
+.ctrl-time {
+  min-width: 120px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* 도움말 */
+.help {
+  position: absolute;
+  left: 20px;
+  bottom: 22px;
+  z-index: 2;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #6c6c7a;
+  pointer-events: none;
+}
+
+/* ===== 좁은 화면 ===== */
+@media (max-width: 1200px) {
+  .help { display: none; }
+}
+@media (max-width: 900px) {
+  .body-list {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .body-list button { flex: none; }
+  /* 정보판은 아래쪽에 납작하게 (선택한 천체는 main.js가 화면 위쪽으로 올려 보여 줘요) */
+  .info-panel {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 80px;
+    width: auto;
+    padding: 14px 16px;
+  }
+  .info-panel h2 { font-size: 20px; margin-bottom: 4px; }
+  .info-desc { font-size: 13px; margin-bottom: 10px; }
+  .info-stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px 10px;
+    padding-top: 10px;
+  }
+  .control-bar {
+    bottom: 12px;
+    width: calc(100% - 20px);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 680px) {
+  .info-panel { bottom: 118px; }
+  .info-stats { grid-template-columns: 1fr 1fr; }
+}

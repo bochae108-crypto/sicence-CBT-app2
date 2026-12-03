@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 | 우주과학 CBT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/solar-system.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">우주과학 <span>CBT</span></a>
+    <nav>
+      <a href="index.html">홈</a>
+      <a href="index.html#topics">단원</a>
+      <a href="solar-system.html" class="active">태양계</a>
+      <a href="solar-3d.html">태양계 3D</a>
+      <a href="index.html#sidebar">문제</a>
+    </nav>
+  </header>
+
+  <!-- 본문 (사이드바 없이 한 단) -->
+  <main class="solar-main">
+    <div class="breadcrumb"><a href="index.html">홈</a> › 태양계</div>
+
+    <section class="page-title">
+      <h1>🪐 태양계</h1>
+      <p>태양 주위를 도는 여덟 행성을 크기와 성질에 따라 두 무리로 나누어 살펴봐요. 행성 카드를 누르면 문제가 나와요.</p>
+    </section>
+
+    <!-- 행성 구분 네비게이션 바: 지구형 ↔ 목성형 전환 -->
+    <nav class="planet-nav" aria-label="행성 구분">
+      <button type="button" data-group="terrestrial">지구형 행성</button>
+      <button type="button" data-group="jovian">목성형 행성</button>
+    </nav>
+
+    <section class="group-intro">
+      <h2 id="groupTitle"></h2>
+      <p id="groupDesc"></p>
+    </section>
+
+    <!-- 문제 파일을 못 읽었을 때 안내 -->
+    <div class="load-notice" id="loadNotice" hidden>
+      문제 파일(<code>data/questions.csv</code>)을 불러오지 못했어요.
+      폴더에 있는 <strong>미리보기_실행.bat</strong>을 더블클릭해서 열어 주세요.
+    </div>
+
+    <!-- 2 · 2 / 1 레이아웃: 행성 카드 4개(2×2) + 아래 넓은 카드 1개 -->
+    <section class="planet-grid" id="planetGrid">
+      <!-- 행성 카드 4개는 js/solar-system.js가 여기에 채워요 -->
+
+      <article class="wide-card" id="compareCard">
+        <h3>지구형 행성과 목성형 행성 비교</h3>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th data-col="terrestrial">지구형 행성</th>
+              <th data-col="jovian">목성형 행성</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>행성</th>
+              <td data-col="terrestrial">수성, 금성, 지구, 화성</td>
+              <td data-col="jovian">목성, 토성, 천왕성, 해왕성</td>
+            </tr>
+            <tr>
+              <th>크기</th>
+              <td data-col="terrestrial">작다</td>
+              <td data-col="jovian">크다</td>
+            </tr>
+            <tr>
+              <th>질량</th>
+              <td data-col="terrestrial">작다</td>
+              <td data-col="jovian">크다</td>
+            </tr>
+            <tr>
+              <th>평균 밀도</th>
+              <td data-col="terrestrial">크다</td>
+              <td data-col="jovian">작다</td>
+            </tr>
+            <tr>
+              <th>표면</th>
+              <td data-col="terrestrial">단단한 암석</td>
+              <td data-col="jovian">기체 (단단한 표면이 없다)</td>
+            </tr>
+            <tr>
+              <th>위성 수</th>
+              <td data-col="terrestrial">적거나 없다</td>
+              <td data-col="jovian">많다</td>
+            </tr>
+            <tr>
+              <th>고리</th>
+              <td data-col="terrestrial">없다</td>
+              <td data-col="jovian">있다</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <footer>© 2026 우주과학 CBT</footer>
+  </main>
+
+  <!-- 가운데 문제 팝업 -->
+  <div class="modal-overlay" id="quizModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-planet"><div class="planet" id="modalPlanet"></div></div>
+        <div class="modal-title">
+          <h2 id="modalTitle"></h2>
+          <div class="score">맞힌 문제 <strong id="score">0</strong> / <span id="total">0</span></div>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      </div>
+      <!-- 진행 막대 -->
+      <div class="quiz-progress">
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <span id="progressText"></span>
+      </div>
+
+      <!-- 슬라이드: 한 번에 문제 하나씩 (js/solar-system.js가 채워요) -->
+      <div class="modal-body" id="slides"></div>
+
+      <!-- 이전 / 다음 -->
+      <div class="modal-foot" id="modalFoot">
+        <button type="button" class="ghost-btn" id="prevBtn">‹ 이전</button>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="btn" id="nextBtn">다음 문제 ›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/csv.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/solar-system.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주과학 CBT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">우주과학 <span>CBT</span></a>
+    <nav>
+      <a href="index.html" class="active">홈</a>
+      <a href="#topics">단원</a>
+      <a href="solar-system.html">태양계</a>
+      <a href="solar-3d.html">태양계 3D</a>
+      <a href="#sidebar">문제</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <!-- 왼쪽 본문 -->
+    <main>
+      <section class="hero">
+        <div class="label">SPACE SCIENCE</div>
+        <h1>별과 행성, 은하를<br>문제로 탐험해요</h1>
+        <p>오른쪽 문제 카드에서 보기를 고르면 바로 채점돼요. 태양계부터 우주 탐사까지 우주과학을 차근차근 풀어 보세요.</p>
+        <button class="btn" id="startBtn">문제 풀기 시작</button>
+      </section>
+
+      <section class="topics" id="topics">
+        <h2>단원</h2>
+        <div class="topic-grid">
+          <a class="topic" href="solar-system.html">
+            <div class="icon">🪐</div>
+            <h3>태양계</h3>
+            <p>태양과 여덟 행성</p>
+          </a>
+          <div class="topic">
+            <div class="icon">🌙</div>
+            <h3>지구와 달</h3>
+            <p>자전과 공전, 달의 모양</p>
+          </div>
+          <div class="topic">
+            <div class="icon">✨</div>
+            <h3>별과 은하</h3>
+            <p>별의 밝기, 우리은하</p>
+          </div>
+          <div class="topic">
+            <div class="icon">🚀</div>
+            <h3>우주 탐사</h3>
+            <p>탐사선과 우주망원경</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>© 2026 우주과학 CBT</footer>
+    </main>
+
+    <!-- 오른쪽 사이드바: 문제 카드 -->
+    <aside id="sidebar">
+      <div class="sidebar-head">
+        <h2>문제</h2>
+        <div class="score">맞힌 문제 <strong id="score">0</strong> / <span id="total">0</span></div>
+      </div>
+      <div class="load-notice" id="loadNotice" hidden>
+        문제 파일(<code>data/home-questions.csv</code>)을 불러오지 못했어요.
+        폴더에 있는 <strong>미리보기_실행.bat</strong>을 더블클릭해서 열어 주세요.
+      </div>
+      <div id="questionList"></div>
+    </aside>
+
+  </div>
+
+  <script src="js/csv.js"></script>
+  <script src="js/home.js"></script>
+
+</body>
+</html>

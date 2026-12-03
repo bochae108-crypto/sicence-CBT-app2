@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 3D | 우주과학 CBT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/solar-3d.css">
+
+  <!-- Three.js (3D 그래픽 라이브러리)를 인터넷(CDN)에서 불러와요 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="space-3d">
+
+  <header>
+    <a class="logo" href="index.html">우주과학 <span>CBT</span></a>
+    <nav>
+      <a href="index.html">홈</a>
+      <a href="index.html#topics">단원</a>
+      <a href="solar-system.html">태양계</a>
+      <a href="solar-3d.html" class="active">태양계 3D</a>
+      <a href="index.html#sidebar">문제</a>
+    </nav>
+  </header>
+
+  <!-- 3D 우주 화면 (3D 그림은 js/solar-3d/main.js가 여기에 넣어요) -->
+  <main class="space-stage" id="stage">
+
+    <div class="loading" id="loading">우주를 만드는 중…</div>
+
+    <!-- 왼쪽: 천체 바로가기 -->
+    <nav class="body-list" id="bodyList" aria-label="천체 바로가기"></nav>
+
+    <!-- 오른쪽: 천체 정보 -->
+    <aside class="info-panel" id="infoPanel" hidden>
+      <button type="button" class="info-close" id="infoClose" aria-label="닫고 전체 보기">×</button>
+      <div class="info-order" id="infoOrder"></div>
+      <h2 id="infoName"></h2>
+      <p class="info-desc" id="infoDesc"></p>
+      <dl class="info-stats" id="infoStats"></dl>
+    </aside>
+
+    <!-- 아래: 조작판 -->
+    <div class="control-bar">
+      <button type="button" class="ctrl-btn" id="playBtn">⏸ 일시정지</button>
+      <label class="ctrl-speed">
+        속도
+        <input type="range" id="speed" min="0" max="10" step="0.5" value="1">
+        <span id="speedText">1×</span>
+      </label>
+      <label class="ctrl-check"><input type="checkbox" id="orbitToggle" checked> 궤도</label>
+      <label class="ctrl-check"><input type="checkbox" id="labelToggle" checked> 이름</label>
+      <button type="button" class="ctrl-btn" id="resetBtn">전체 보기</button>
+      <span class="ctrl-time" id="timeText"></span>
+    </div>
+
+    <div class="help">
+      드래그: 돌려 보기 · 휠: 확대/축소 · 오른쪽 드래그: 옮기기 · 행성 클릭: 따라가기 · Esc: 전체 보기<br>
+      크기와 거리는 잘 보이도록 줄였어요 (실제 비율과 달라요)
+    </div>
+  </main>
+
+  <script type="module" src="js/solar-3d/main.js"
+    onerror="document.getElementById('loading').textContent = 'Three.js를 불러오지 못했어요. 인터넷 연결을 확인하고 미리보기_실행.bat으로 열어 주세요.'"></script>
+</body>
+</html>
